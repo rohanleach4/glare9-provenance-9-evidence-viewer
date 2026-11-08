@@ -36,7 +36,7 @@ export function buildStoredZip(entries) {
   let offset = 0;
 
   for (const entry of entries) {
-    if (typeof entry.name !== "string" || entry.name.length === 0 || entry.name.startsWith("/") || entry.name.includes("..")) throw new Error("ZIP entry name is unsafe");
+    if (typeof entry.name !== "string" || entry.name.length === 0 || entry.name.startsWith("/") || /[\\:\x00-\x1f\x7f]/u.test(entry.name) || entry.name.split("/").some(part => part === ".." || part === "." || part === "")) throw new Error("ZIP entry name is unsafe");
     const name = encoder.encode(entry.name);
     const data = entry.bytes instanceof Uint8Array ? entry.bytes : encoder.encode(entry.bytes);
     if (name.length > 65_535 || data.length > 0xffffffff) throw new Error("ZIP entry exceeds the classic ZIP limits");

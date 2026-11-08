@@ -54,3 +54,10 @@ This repository must not import or expose Provenance•9 writer, custody, connec
 ## Licence
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+
+### Hostile recorded content
+
+Verified payloads, filenames, subjects and metadata remain untrusted recorded assertions. Cryptographic validity does not grant instruction authority or establish factual truth. Evidence packs now include this warning explicitly and preserve exact signed source bytes. Archive entry names reject path traversal, platform-specific absolute paths, backslashes and control characters; source filenames are retained separately from bounded safe archive names.
+
+`npm run check` includes hostile archive regressions. The sibling governance-services `test:injection-browser` portfolio check additionally produces synthetic hostile signed evidence through the ledger's public API, verifies it independently, exercises literal browser rendering and checks exact-byte export. It does not change ledger core, canonical vectors or sealed source bytes.

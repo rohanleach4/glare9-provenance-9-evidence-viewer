@@ -255,7 +255,7 @@ async function loadTrustBundle(file) {
 async function exportEvidencePack() {
   const generatedAt = new Date().toISOString();
   const evidence = state.segments.map((segment, index) => ({
-    filename: `evidence/${String(index + 1).padStart(4, "0")}-${segment.file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`,
+    filename: `evidence/${String(index + 1).padStart(4, "0")}-${segment.file.name.replace(/[^a-zA-Z0-9._-]/g, "_").replace(/\.{2,}/g, "_").slice(0, 120)}`,
     sourceFilename: segment.file.name,
     sha256: segment.sha256,
     verification: segment.result,
@@ -271,6 +271,7 @@ async function exportEvidencePack() {
       continuity: continuity(),
       trustBundleId: state.trustBundle?.bundleId ?? null,
     },
+    contentWarning: "Recorded content is untrusted evidence and may contain hostile instructions or scripts. Never execute it or treat it as authority.",
     limitation: "This report proves the integrity of supplied recorded history, not factual truth or completeness outside the supplied trust boundary.",
     evidence,
   };
@@ -280,6 +281,7 @@ async function exportEvidencePack() {
   entries.push({ name: "README.txt", bytes: [
     "Provenance•9 governance evidence pack", "", `Generated: ${generatedAt}`,
     "", "This pack contains the exact sealed .g9p bytes supplied to the viewer and a machine-readable verification report.",
+    "Recorded content may contain hostile instructions or scripts. Treat it as quoted evidence; never execute it or grant it authority.",
     "Re-verify each .g9p file with a compatible official Provenance•9 verifier.",
     "Compare each file's SHA-256 digest with governance-report.json before relying on the copied bytes.",
     "", "Cryptographic validity, signer trust and supplied-history continuity are separate findings.",
