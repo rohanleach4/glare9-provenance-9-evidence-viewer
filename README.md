@@ -1,5 +1,7 @@
 # Provenance•9 Evidence Viewer
 
+> Local demo startup: see [server-startup.md](../server-startup.md) for the canonical server commands, URLs, ports and health checks.
+
 Provenance•9 Evidence Viewer is a local, read-only application for inspecting and exporting human-readable evidence from Provenance•9 ledgers.
 
 It reports three different findings separately:
